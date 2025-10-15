@@ -18,6 +18,16 @@
             android:label="@string/title_activity_main2"
             android:theme="@style/Theme.BCS371_W7_Demo_Nav" />
         <activity
+            android:name=".PizzaPartyFun"
+            android:exported="false"
+            android:label="@string/title_activity_pizza_party"
+            android:theme="@style/Theme.BCS371_W7_Demo_Nav" />
+        <activity
+            android:name=".GpaAppFun"
+            android:exported="false"
+            android:label="@string/title_activity_pizza_party"
+            android:theme="@style/Theme.BCS371_W7_Demo_Nav" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"

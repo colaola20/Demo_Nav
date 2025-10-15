@@ -1,5 +1,9 @@
 package edu.farmingdale.bcs371_w7_demo_nav
 
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -7,11 +11,27 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
+import edu.farmingdale.bcs371_w7_demo_nav.ui.theme.BCS371_W7_Demo_NavTheme
 
 // ToDo 10: make this composable navigable and then add a button to navigate to a suitable screen
+class GpaAppFun : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            BCS371_W7_Demo_NavTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    gpaappFun(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
-fun gpaappFun(navController: NavController) {
+fun gpaappFun(modifier: Modifier = Modifier) {
 
     var grade1 by remember { mutableStateOf("") }
     var grade2 by remember { mutableStateOf("") }
@@ -21,7 +41,7 @@ fun gpaappFun(navController: NavController) {
     // Declare variables for GPA result and background color
     var gpa by remember { mutableStateOf("") }
     var backColor by remember { mutableStateOf(Color.White) }
-    var btnLabel by remember { mutableStateOf("Calulate GPA") }
+    var btnLabel by remember { mutableStateOf("Calculate GPA") }
 
     Column(
         modifier = Modifier

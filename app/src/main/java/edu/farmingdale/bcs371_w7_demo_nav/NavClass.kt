@@ -63,10 +63,28 @@ fun Navigation() {
         }
 
         // ToDo 7: Add more nav screens here for the pizza party and gpa calculator
+        composable("pizza_party") {
+            PizzaParty(navController)
+        }
 
+        composable("gpa_calculator") {
+            GPACalculator(navController)
+        }
 
     }
 
+}
+
+@Composable
+fun GPACalculator(navController: NavController) {
+    val  context = LocalContext.current
+    context.startActivity(Intent(context, GpaAppFun::class.java))
+}
+
+@Composable
+fun PizzaParty(navController: NavController) {
+    val  context = LocalContext.current
+    context.startActivity(Intent(context, PizzaPartyFun::class.java))
 }
 
 @Composable
@@ -81,6 +99,14 @@ fun FirstScreen(navController: NavController) {
                 Text(text ="Go to Second Screen")
             }
 
+            Button(onClick = { navController.navigate("pizza_party") }) {
+                Text(text ="Go to Pizza Party")
+            }
+
+            Button(onClick = { navController.navigate("gpa_calculator") }) {
+                Text(text ="Go to GPA Calculator")
+            }
+
         }
     }
 }
@@ -91,12 +117,17 @@ fun FirstScreen(navController: NavController) {
 @Composable
 fun SecondScreen(navController: NavController) {
     var sliderValue by remember { mutableStateOf(0.5f) }
+    var isSwitch by remember {mutableStateOf(true)}
 
     val context = LocalContext.current
     Column ( modifier = Modifier.padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally){
-        Slider(value = sliderValue, onValueChange = { sliderValue=it }, Modifier.fillMaxWidth())
+        Slider(
+            enabled = isSwitch,
+            value = sliderValue,
+            onValueChange = { sliderValue=it },
+            modifier = Modifier.fillMaxWidth())
 
         Text (fontSize = 20.sp, text = "Second Screen")
 
@@ -105,7 +136,7 @@ fun SecondScreen(navController: NavController) {
         }
 
         // ToDo 8: when the switch is off, disable the slider
-        Checkbox(checked = true, onCheckedChange = {  }, modifier = Modifier.padding(10.dp))
+        Checkbox(checked = isSwitch, onCheckedChange = { isSwitch = it }, modifier = Modifier.padding(10.dp))
 
     }
 
