@@ -1,5 +1,6 @@
 package edu.farmingdale.bcs371_w7_demo_nav
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -10,6 +11,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import edu.farmingdale.bcs371_w7_demo_nav.ui.theme.BCS371_W7_Demo_NavTheme
 
@@ -42,6 +45,7 @@ fun gpaappFun(modifier: Modifier = Modifier) {
     var gpa by remember { mutableStateOf("") }
     var backColor by remember { mutableStateOf(Color.White) }
     var btnLabel by remember { mutableStateOf("Calculate GPA") }
+    var context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -95,6 +99,11 @@ fun gpaappFun(modifier: Modifier = Modifier) {
             }
         }) {
             Text(btnLabel)
+        }
+
+        Button(modifier = modifier.fillMaxWidth(), onClick = { context.startActivity(Intent(context,
+            PizzaPartyFun::class.java)) }) {
+            Text(fontSize = 20.sp, text ="Go to Pizza Party")
         }
 
 

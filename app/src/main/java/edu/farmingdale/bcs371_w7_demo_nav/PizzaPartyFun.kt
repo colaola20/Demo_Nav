@@ -1,5 +1,6 @@
 package edu.farmingdale.bcs371_w7_demo_nav
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.Role.Companion.RadioButton
 import androidx.compose.ui.text.input.KeyboardType
@@ -58,20 +60,21 @@ fun PizzaPartyScreen( modifier: Modifier = Modifier) {
     var totalPizzas by remember { mutableIntStateOf(0) }
     var numPeopleInput by remember { mutableStateOf("") }
     var hungerLevel by remember { mutableStateOf("Medium") }
+    var context = LocalContext.current
 
     Column(
-        modifier = modifier.padding(10.dp)
+        modifier = modifier.padding(5.dp)
     ) {
         Text(
             text = "Pizza Party",
             fontSize = 38.sp,
-            modifier = modifier.padding(bottom = 16.dp)
+            modifier = modifier.padding(bottom = 4.dp)
         )
         NumberField(
             labelText = "Number of people?",
             textInput = numPeopleInput,
             onValueChange = { numPeopleInput = it },
-            modifier = modifier.padding(bottom = 16.dp).fillMaxWidth()
+            modifier = modifier.padding(bottom = 4.dp).fillMaxWidth()
         )
         RadioGroup(
             labelText = "How hungry?",
@@ -83,16 +86,20 @@ fun PizzaPartyScreen( modifier: Modifier = Modifier) {
         Text(
             text = "Total pizzas: $totalPizzas",
             fontSize = 22.sp,
-            modifier = modifier.padding(top = 16.dp, bottom = 16.dp)
+            modifier = modifier.padding(top = 4.dp, bottom = 4.dp)
         )
         Button(
-            onClick = {            totalPizzas = calculateNumPizzas(numPeopleInput.toInt(),
+            onClick = { totalPizzas = calculateNumPizzas(numPeopleInput.toInt(),
                 hungerLevel)
 
             },
             modifier = modifier.fillMaxWidth()
         ) {
             Text("Calculate")
+        }
+
+        Button(modifier = modifier.fillMaxWidth(), onClick = { context.startActivity(Intent(context, GpaAppFun::class.java)) }) {
+            Text(fontSize = 20.sp, text ="Go to GPA Calculator")
         }
 
     }
@@ -138,12 +145,12 @@ fun RadioGroup(
                         onClick = { onSelected(option) },
                         role = Role.RadioButton
                     )
-                    .padding(8.dp)
+                    .padding(0.dp)
             ) {
                 RadioButton(
                     selected = isSelectedOption(option),
                     onClick = null,
-                    modifier = modifier.padding(end = 8.dp)
+                    modifier = modifier.padding(end = 2.dp)
                 )
                 Text(
                     text = option,
